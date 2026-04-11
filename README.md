@@ -1,18 +1,29 @@
-[README.md](https://github.com/user-attachments/files/26621234/README.md)
-# Deepfake_Detection# 🕵️ DeepFake Detection using EfficientNetB0
+# 🕵️ DeepFake Detection using EfficientNetB0
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange?logo=tensorflow)
 ![Platform](https://img.shields.io/badge/Platform-Google%20Colab-yellow?logo=googlecolab)
-![Status](https://img.shields.io/badge/Status-In%20Progress-green)
+![Status](https://img.shields.io/badge/Status-Live-brightgreen)
+[![HuggingFace Space](https://img.shields.io/badge/Demo-HuggingFace%20Space-yellow?logo=huggingface)](https://huggingface.co/spaces/AdityaRoy2026/deepfake-detector)
 
 A deep learning system that detects AI-generated (deepfake) faces in images using **EfficientNetB0** for classification and **MTCNN** for face detection.
+
+---
+
+## 🌐 Live Demo
+
+> Try the model live — no installation needed!
+
+**👉 [https://huggingface.co/spaces/AdityaRoy2026/deepfake-detector](https://huggingface.co/spaces/AdityaRoy2026/deepfake-detector)**
+
+Upload any face image and the model will instantly predict whether it's **Real** or **Fake**, along with a **Grad-CAM heatmap** showing where the model focused.
 
 ---
 
 ## 📌 Table of Contents
 
 - [About the Project](#about-the-project)
+- [Live Demo](#live-demo)
 - [How It Works](#how-it-works)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -54,6 +65,10 @@ The pipeline has 3 main steps:
 - Compiled with `adam` optimizer and `binary_crossentropy` loss
 - EfficientNetB0 is specifically chosen because it's excellent at spotting tiny **texture and pixel-level artifacts** that GANs leave behind
 
+### Step 4 — Grad-CAM Visualization
+- Generates a **heatmap** overlaid on the face showing which regions the model used to make its decision
+- Helps interpret and trust the model's predictions
+
 ---
 
 ## 🛠️ Tech Stack
@@ -67,6 +82,8 @@ The pipeline has 3 main steps:
 | OpenCV (cv2) | Image loading & processing |
 | NumPy | Array operations |
 | Matplotlib | Visualization |
+| Gradio | Web demo UI |
+| Hugging Face Spaces | Deployment & hosting |
 | Google Colab | Development environment |
 
 ---
@@ -77,24 +94,29 @@ The pipeline has 3 main steps:
 deepfake-detection/
 │
 ├── DeepFakeDetection.ipynb   # Main notebook (Colab)
-├── README.md                  # This file
-└── assets/                    # (Optional) sample images for testing
+├── app.py                     # Gradio web app (deployed on HF Spaces)
+├── requirements.txt           # Dependencies for deployment
+├── best_model.h5              # Trained model weights
+└── README.md                  # This file
 ```
 
 ---
 
 ## 🚀 Getting Started
 
-### Run on Google Colab (Recommended)
+### Option 1 — Use the Live Website (No Setup)
+Go to **[https://huggingface.co/spaces/AdityaRoy2026/deepfake-detector](https://huggingface.co/spaces/AdityaRoy2026/deepfake-detector)** and upload an image directly.
 
-1. Click the badge or open `DeepFakeDetection.ipynb` in Colab
+### Option 2 — Run on Google Colab
+
+1. Open `DeepFakeDetection.ipynb` in Colab
 2. Run all cells top to bottom
 3. The notebook will automatically install dependencies:
    ```bash
-   pip install mtcnn
+   pip install mtcnn gradio tensorflow opencv-python-headless
    ```
 
-### Run Locally
+### Option 3 — Run Locally
 
 ```bash
 # Clone the repository
@@ -102,10 +124,10 @@ git clone https://github.com/YOUR_USERNAME/deepfake-detection.git
 cd deepfake-detection
 
 # Install dependencies
-pip install tensorflow mtcnn opencv-python matplotlib numpy
+pip install tensorflow mtcnn opencv-python matplotlib numpy gradio
 
-# Open the notebook
-jupyter notebook DeepFakeDetection.ipynb
+# Run the web app locally
+python app.py
 ```
 
 ---
@@ -114,11 +136,9 @@ jupyter notebook DeepFakeDetection.ipynb
 
 | Name | Role |
 |------|------|
-| [HARSH JHA,SYED HAQUE] | Model Architecture & Training |
-| [PRAKITESH BAKSHI] | Data Collection & Preprocessing |
-| [ADITYA ROY] | Evaluation & Testing |
-
-> 📝 Update this table with your actual names and roles!
+| Harsh Jha, Syed Haque | Model Architecture & Training |
+| Prakitesh Bakshi | Data Collection & Preprocessing |
+| Aditya Roy | Evaluation, Testing & Deployment |
 
 ---
 
@@ -159,3 +179,8 @@ This project is for academic purposes only.
 ---
 
 <p align="center">Made with ❤️ for our ML course project</p>
+<p align="center">
+  <a href="https://huggingface.co/spaces/AdityaRoy2026/deepfake-detector">
+    <img src="https://img.shields.io/badge/Try%20Live%20Demo-HuggingFace-yellow?logo=huggingface&style=for-the-badge"/>
+  </a>
+</p>
