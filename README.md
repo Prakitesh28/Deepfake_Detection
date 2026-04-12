@@ -136,7 +136,6 @@ python app.py
 
 | Name | Role |
 |------|------|
-| Harsh Jha, Syed Haque | Model Architecture & Training |
 | Prakitesh Bakshi | Data Collection & Preprocessing |
 | Aditya Roy | Evaluation, Testing & Deployment |
 
